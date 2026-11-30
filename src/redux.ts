@@ -38,6 +38,10 @@ import {createAsyncThunk, createSlice} from '@reduxjs/toolkit'
 
 import {ACTION_NAME_PREFIX} from './type'
 // endregion
+/**
+ * Default location hook used when no location hook is configured.
+ * @returns Always "null".
+ */
 const useNoLocation = (): null => null
 
 /**
@@ -84,6 +88,11 @@ export const sessionFactory = <
                 handler.logout(...parameters)
         )
 
+    /**
+     * Determines whether the user stored in redux state has all given roles.
+     * @param role - Role or list of roles to check.
+     * @returns A boolean indicating whether all roles are given.
+     */
     const useHasRole = (role: Array<string> | string): boolean => {
         const session: ReduxUserSession<UserContext> | undefined = useSelector(
             (state: {user: ReduxUserSession<UserContext> | undefined}): (

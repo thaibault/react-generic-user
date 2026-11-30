@@ -24,6 +24,14 @@ import {
     createContext, useContext, useMemo, useRef, useState
 } from 'react'
 // endregion
+/**
+ * Creates a react context based user session management.
+ * @param handler - Implements authentication, login and logout.
+ * @param handler.authenticate - Authenticates given session.
+ * @param handler.login - Logs in with given login data.
+ * @param handler.logout - Logs out given session.
+ * @returns User context, provider component and hooks.
+ */
 export const sessionFactory = <
     LoginDataType extends BaseLoginData = BaseLoginData,
     UserContext extends BaseUserContext = BaseUserContext
@@ -38,6 +46,10 @@ export const sessionFactory = <
 
     const userContext = createContext<MaybeUserType>(undefined)
 
+    /**
+     * Retrieves the current user from the nearest user provider.
+     * @returns Current user with its session and actions.
+     */
     const useUser = (): UserType => {
         const user: MaybeUserType = useContext<MaybeUserType>(userContext)
 
@@ -50,6 +62,11 @@ export const sessionFactory = <
         return user
     }
 
+    /**
+     * Determines whether the current user has all given roles.
+     * @param role - Role or list of roles to check.
+     * @returns A boolean indicating whether all roles are given.
+     */
     const useHasRole = (role: Array<string> | string): boolean => {
         const user: UserType = useUser()
 
@@ -64,6 +81,13 @@ export const sessionFactory = <
         )
     }
 
+    /**
+     * Manages a user session state and provides authenticate, login and logout
+     * actions to update it.
+     * @param options - Callbacks to trigger on authentication and
+     * deauthentication.
+     * @returns Current user with its session and actions.
+     */
     const useUserState = (
         options: Partial<SessionCallbacks<UserContext>> = {}
     ): UserType => {
@@ -86,6 +110,11 @@ export const sessionFactory = <
         optionsReference.current = options
 
         const [actions] = useState(() => {
+            /**
+             * Updates the tracked session synchronously and triggers a
+             * re-render.
+             * @param update - Derives the new session from the current one.
+             */
             const updateSession = (update: (session: Session) => Session) => {
                 sessionReference.current = update(sessionReference.current)
                 setSession(sessionReference.current)
@@ -102,6 +131,11 @@ export const sessionFactory = <
                 if (sessionReference.current.authenticating)
                     return
 
+                /**
+                 * Runs the authentication request and records its result in
+                 * the session.
+                 * @returns A promise resolving to the retrieved user context.
+                 */
                 const authenticater = (): Promise<UserContext> =>
                     request().then(
                         (userContext: UserContext): UserContext => {
@@ -158,6 +192,12 @@ export const sessionFactory = <
                     if (sessionReference.current.deauthenticating)
                         return
 
+                    /**
+                     * Runs the logout request and records its result in the
+                     * session.
+                     * @returns A promise resolving to a boolean indicating
+                     * whether the user has been deauthenticated.
+                     */
                     const deauthenticater = (): Promise<boolean> =>
                         logout(sessionReference.current).then(
                             (deauthenticated: boolean): boolean => {

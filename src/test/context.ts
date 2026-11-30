@@ -57,6 +57,12 @@ describe('context session', () => {
 
     let callbacks: SessionCallbacks<BaseUserContext>
 
+    /**
+     * Runs given hook inside the user provider (optionally in strict mode).
+     * @param hook - Hook to run.
+     * @param strict - Indicates whether to wrap with react's strict mode.
+     * @returns A promise resolving to the hook result container.
+     */
     const render = async <Type>(hook: () => Type, strict = false) => {
         const {result} = runHook(hook, {wrapper: {component: (({
             children
@@ -73,6 +79,10 @@ describe('context session', () => {
 
         return result
     }
+    /**
+     * Collects the user and its role indicators.
+     * @returns User with role indicators.
+     */
     const useSession = () => ({
         ...useUser(),
         hasRole: useHasRole('a'),
@@ -83,9 +93,17 @@ describe('context session', () => {
      * @returns Promise and its handlers.
      */
     const createDeferred = <Type>() => {
+        /**
+         * Placeholder replaced by the promise's resolve function.
+         * @param value - Value to resolve with.
+         */
         let resolve: (value: Type) => void = () => {
             // Will be replaced.
         }
+        /**
+         * Placeholder replaced by the promise's reject function.
+         * @param reason - Reason to reject with.
+         */
         let reject: (reason: Error) => void = () => {
             // Will be replaced.
         }

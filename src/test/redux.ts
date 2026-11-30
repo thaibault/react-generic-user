@@ -63,6 +63,13 @@ const {
 )
 
 describe('slice', () => {
+    /**
+     * Applies an action with given type and payload to the slice reducer.
+     * @param type - Action type without prefix.
+     * @param payload - Action payload.
+     * @param state - State to reduce.
+     * @returns Reduced state.
+     */
     const reduce = (
         type: string,
         payload?: unknown,
@@ -142,6 +149,11 @@ describe('hooks', () => {
 
     let store = configureStore({reducer: {user: slice.reducer}})
 
+    /**
+     * Runs given hook inside a redux store provider.
+     * @param hook - Hook to run.
+     * @returns A promise resolving to the hook result container.
+     */
     const render = async <Type>(hook: () => Type) => {
         const {result} = runHook(hook, {wrapper: {component: (({
             children
@@ -153,6 +165,10 @@ describe('hooks', () => {
 
         return result
     }
+    /**
+     * Collects the user and its role indicators.
+     * @returns User with role indicators.
+     */
     const useSession = () => ({
         ...useUser({tenant: 'tenant'}),
         hasRoles: useHasRole(['a', 'b']),

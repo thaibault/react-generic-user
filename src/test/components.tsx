@@ -39,12 +39,22 @@ describe('components', () => {
     let location = {pathname: '/protected'}
     let user: User
 
+    /**
+     * Mocked redirect component rendering its serialized properties.
+     * @param properties - Redirect properties.
+     * @returns React element.
+     */
     const Redirect = (properties: RedirectProperties) =>
         <span className="redirect">{JSON.stringify(properties)}</span>
     const {Authenticated, Login} = componentFactory(
         () => user, {Redirect, useLocation: () => location}
     )
 
+    /**
+     * Creates a mocked user with given session values.
+     * @param session - Session values to overwrite the defaults with.
+     * @returns Mocked user.
+     */
     const createUser = (
         session: Partial<BaseUserSession<BaseUserContext>> = {}
     ): User => ({
@@ -58,6 +68,10 @@ describe('components', () => {
             ...session
         }
     })
+    /**
+     * Retrieves the text content of the test container.
+     * @returns Rendered text content.
+     */
     const getText = () => environment.container?.textContent ?? ''
 
     beforeEach(() => {
@@ -127,9 +141,17 @@ describe('components', () => {
         })
     })
     describe('Login', () => {
+        /**
+         * Retrieves the rendered login button.
+         * @returns Login button.
+         */
         const getButton = () =>
             environment.container?.querySelector('.login__button') as
                 HTMLButtonElement
+        /**
+         * Retrieves the rendered login status element.
+         * @returns Status element or "null" if not rendered.
+         */
         const getStatus = () =>
             environment.container?.querySelector('.login__status')
         /**
@@ -152,6 +174,10 @@ describe('components', () => {
 
             await settle()
         }
+        /**
+         * Clicks the login button.
+         * @returns Promise resolving when the submission was processed.
+         */
         const submit = async () => {
             act(() => {
                 getButton().click()
