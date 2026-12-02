@@ -95,14 +95,12 @@ describe('context session', () => {
     const createDeferred = <Type>() => {
         /**
          * Placeholder replaced by the promise's resolve function.
-         * @param value - Value to resolve with.
          */
         let resolve: (value: Type) => void = () => {
             // Will be replaced.
         }
         /**
          * Placeholder replaced by the promise's reject function.
-         * @param reason - Reason to reject with.
          */
         let reject: (reason: Error) => void = () => {
             // Will be replaced.
@@ -191,7 +189,7 @@ describe('context session', () => {
 
         await trigger(() => {
             result.value.authenticate()
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
 
         await trigger(() => {
@@ -227,7 +225,7 @@ describe('context session', () => {
         const result = await render(useSession)
 
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
 
         expect(handler.login)
@@ -245,7 +243,7 @@ describe('context session', () => {
 
         const result = await render(useSession)
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
         const authenticating =
             result.value.session.authenticating as Promise<BaseUserContext>
@@ -363,7 +361,7 @@ describe('context session', () => {
         expect(callbacks.onDeauthenticate).toHaveBeenCalledTimes(1)
 
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
         expect(handler.login).toHaveBeenCalledTimes(1)
         expect(callbacks.onAuthenticate).toHaveBeenCalledTimes(2)

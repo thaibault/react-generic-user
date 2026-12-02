@@ -15,7 +15,6 @@
 */
 // region imports
 import type {FunctionComponent, ReactNode} from 'react'
-import type {UnknownAction} from 'redux'
 
 import type {BaseLoginData, BaseUserContext, Location} from '../type'
 
@@ -77,7 +76,7 @@ describe('slice', () => {
     ) =>
         slice.reducer(
             state,
-            {payload, type: `${ACTION_NAME_PREFIX}/${type}`} as UnknownAction
+            {payload, type: `${ACTION_NAME_PREFIX}/${type}`}
         )
     const authenticatedState = {
         ...slice.getInitialState(),
@@ -236,7 +235,7 @@ describe('hooks', () => {
 
         const result = await render(useSession)
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
 
         expect(handler.login).toHaveBeenCalledWith(
@@ -251,7 +250,7 @@ describe('hooks', () => {
 
         const result = await render(useSession)
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
 
         expect(result.value.session).toMatchObject(
@@ -265,7 +264,7 @@ describe('hooks', () => {
 
         const result = await render(useSession)
         await trigger(() => {
-            result.value.login({login: 'a', password: 'b'})
+            void result.value.login({login: 'a', password: 'b'})
         })
         await trigger(() => {
             result.value.logout()
