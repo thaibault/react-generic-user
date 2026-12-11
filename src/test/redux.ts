@@ -115,6 +115,17 @@ describe('slice', () => {
             .toStrictEqual(false)
         expect(reduce('login/fulfilled', null).authenticated)
             .toStrictEqual(false)
+
+        // An expired session drops the previous user context (and roles).
+        expect(reduce('authenticate/fulfilled', false, authenticatedState))
+            .toMatchObject({authenticated: false, userContext: undefined})
+        expect(reduce('authenticate/fulfilled', null, authenticatedState))
+            .toMatchObject({authenticated: false, userContext: undefined})
+        // A still valid session keeps it.
+        expect(reduce('authenticate/fulfilled', true, authenticatedState))
+            .toMatchObject(
+                {authenticated: true, userContext: {name: 'a', roles: []}}
+            )
     })
     test('tracks logout requests', () => {
         expect(reduce('logout/pending').deauthenticating).toStrictEqual(true)

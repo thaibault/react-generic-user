@@ -191,6 +191,13 @@ export const sessionFactory = <
                                 action.payload
                         } else
                             state.authenticated = false
+
+                        /*
+                            NOTE: An unauthenticated (e.g. expired) session
+                            must not keep the previous user's roles.
+                        */
+                        if (!state.authenticated)
+                            state.userContext = undefined
                     }
                 )
                 .addMatcher(
